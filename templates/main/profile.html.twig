@@ -1,0 +1,72 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}My Profile - Our Store{% endblock %}
+
+{% block body %}
+    <div class="container my-5">
+        <div class="row">
+            {# --- COLONNE GAUCHE (CARTE RÉSUMÉ) --- #}
+            <div class="col-md-3">
+                <div class="card shadow-sm">
+                    <div class="card-body text-center">
+                        <img src="{{ asset('images/profile.png') }}" class="rounded-circle mb-3" alt="User Avatar" width="150" height="150" style="object-fit: cover; border: 3px solid #0d6efd;">
+                        
+                        {# Dynamique : Email ou Identifiant #}
+                        <h5 class="card-title">{{ app.user.userIdentifier }}</h5>
+                        <p class="text-muted">{{ app.user.email }}</p>
+                        
+                        <hr>
+                        <ul class="list-unstyled text-start ps-3">
+                            <li class="mb-2"><a href="#profile" class="text-decoration-none"><i class="bi bi-person"></i> Profile Information</a></li>
+                            <li class="mb-2"><a href="#orders" class="text-decoration-none"><i class="bi bi-bag"></i> My Orders</a></li>
+                            <li class="mb-2"><a href="{{ path('app_logout') }}" class="text-decoration-none text-danger fw-bold">Logout</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            {# --- COLONNE DROITE (DÉTAILS) --- #}
+            <div class="col-md-9">
+                <div class="card mb-4 shadow-sm" id="profile">
+                    <div class="card-header bg-primary text-white">
+                        <h5 class="mb-0">Profile Information</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="row mb-3">
+                            <div class="col-md-6">
+                                <label class="fw-bold text-primary">Full Name:</label>
+                                {# On affiche l'identifiant car on n'a pas encore de champ "Nom" en BDD #}
+                                <p class="border-bottom pb-2">{{ app.user.userIdentifier }}</p>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="fw-bold text-primary">Email:</label>
+                                <p class="border-bottom pb-2">{{ app.user.email }}</p>
+                            </div>
+                        </div>
+                        <div class="row mb-3">
+                            <div class="col-md-6">
+                                <label class="fw-bold text-primary">Status:</label>
+                                <p class="border-bottom pb-2">Active Member</p>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="fw-bold text-primary">Roles:</label>
+                                <p class="border-bottom pb-2">{{ app.user.roles|join(', ') }}</p>
+                            </div>
+                        </div>
+                        <button class="btn btn-primary">Edit Profile</button>
+                    </div>
+                </div>
+
+                {# --- SECTION HISTORIQUE (EXEMPLE) --- #}
+                <div class="card shadow-sm" id="orders">
+                    <div class="card-header bg-dark text-white">
+                        <h5 class="mb-0">Order History</h5>
+                    </div>
+                    <div class="card-body">
+                        <p class="text-muted">No orders found yet.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+{% endblock %}

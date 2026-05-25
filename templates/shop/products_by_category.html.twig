@@ -1,0 +1,26 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Produits de {{ category.name }}{% endblock %}
+
+{% block body %}
+<div class="container mt-4">
+    <h1>{{ category.name }}</h1>
+    <a href="{{ path('app_categories') }}" class="btn btn-secondary mb-3">Retour aux catégories</a>
+
+    <div class="row">
+        {% for product in products %}
+            <div class="col-md-4">
+                <div class="card mb-4">
+                    <div class="card-body">
+                        <h5 class="card-title">{{ product.name }}</h5>
+                        <p class="card-text">{{ product.price }} DH</p>
+                        <a href="{{ path('app_product_details', {'id': product.id}) }}" class="btn btn-primary">Voir détails</a>
+                    </div>
+                </div>
+            </div>
+        {% else %}
+            <p>Aucun produit dans cette catégorie.</p>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}
